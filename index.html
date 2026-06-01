@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus Yield Protocol</title>
-    <!-- Tailwind CSS untuk Desain Modern -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Library Ethers.js untuk menghubungkan aplikasi ke Blockchain asli -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
     <style>
         body { background-color: #0b0c10; color: #c5c6c7; }
     </style>
@@ -17,6 +18,7 @@
         <div class="flex items-center space-x-2">
             <span class="text-2xl font-bold text-cyan-400 tracking-wider">NEXUS YIELD</span>
         </div>
+        <!-- Tombol Connect Wallet Asli -->
         <button id="connectBtn" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold py-2 px-6 rounded-xl transition duration-300 shadow-lg shadow-cyan-500/20">
             Connect Wallet
         </button>
@@ -24,15 +26,9 @@
 
     <!-- Main Content -->
     <main class="max-w-6xl mx-auto px-4 py-12">
-        
-        <!-- Header Hero -->
         <div class="text-center mb-16">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
-                Automated DeFi Asset Management
-            </h1>
-            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
-                Maximize your crypto yields with our smart, risk-adjusted automated vault strategies.
-            </p>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">Automated DeFi Asset Management</h1>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">Connected Network: <span id="networkName" class="text-cyan-400 font-bold">Not Connected</span></p>
         </div>
 
         <!-- Statistics Grid -->
@@ -46,86 +42,59 @@
                 <p class="text-3xl font-bold text-emerald-400 mt-2">45.6%</p>
             </div>
             <div class="bg-[#1f2833] p-6 rounded-2xl border border-gray-800 shadow-xl">
-                <p class="text-gray-400 text-sm uppercase tracking-wider">Your Active Deposits</p>
-                <p id="userDeposit" class="text-3xl font-bold text-cyan-400 mt-2">$0.00</p>
-            </div>
-        </div>
-
-        <!-- Investment Vaults -->
-        <div class="bg-[#1f2833] rounded-2xl border border-gray-800 p-6 shadow-xl">
-            <h2 class="text-xl font-bold text-white mb-6">Available Yield Vaults</h2>
-            
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="border-b border-gray-800 text-gray-400 text-sm">
-                            <th class="pb-4">Asset Vault</th>
-                            <th class="pb-4">Estimated APY</th>
-                            <th class="pb-4">Risk Score</th>
-                            <th class="pb-4 text-right">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-800 text-white">
-                        <!-- Vault 1 -->
-                        <tr>
-                            <td class="py-4 flex items-center space-x-3">
-                                <span class="text-2xl">🔵</span>
-                                <div>
-                                    <p class="font-semibold">NEXUS/ETH Pool</p>
-                                    <p class="text-xs text-gray-500">Liquidity Provider</p>
-                                </div>
-                            </td>
-                            <td class="py-4 text-emerald-400 font-bold">54.2%</td>
-                            <td class="py-4"><span class="px-2 py-1 bg-yellow-500/10 text-yellow-500 rounded text-xs">Medium</span></td>
-                            <td class="py-4 text-right"><button onclick="depositMock(100)" class="bg-gray-800 hover:bg-cyan-500 hover:text-white border border-cyan-500/30 text-cyan-400 text-sm py-1.5 px-4 rounded-lg transition">Deposit</button></td>
-                        </tr>
-                        <!-- Vault 2 -->
-                        <tr>
-                            <td class="py-4 flex items-center space-x-3">
-                                <span class="text-2xl">🟢</span>
-                                <div>
-                                    <p class="font-semibold">USDC Stable Vault</p>
-                                    <p class="text-xs text-gray-500">Lending Strategy</p>
-                                </div>
-                            </td>
-                            <td class="py-4 text-emerald-400 font-bold">12.5%</td>
-                            <td class="py-4"><span class="px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded text-xs">Low</span></td>
-                            <td class="py-4 text-right"><button onclick="depositMock(250)" class="bg-gray-800 hover:bg-cyan-500 hover:text-white border border-cyan-500/30 text-cyan-400 text-sm py-1.5 px-4 rounded-lg transition">Deposit</button></td>
-                        </tr>
-                    </tbody>
-                </table>
+                <p class="text-gray-400 text-sm uppercase tracking-wider">Your ETH Balance</p>
+                <p id="userBalance" class="text-3xl font-bold text-cyan-400 mt-2">0.00 ETH</p>
             </div>
         </div>
     </main>
 
-    <!-- JavaScript Simpel untuk Interaksi -->
+    <!-- KODE WEB3 ASLI -->
     <script>
         const connectBtn = document.getElementById('connectBtn');
-        const userDeposit = document.getElementById('userDeposit');
-        let isConnected = false;
-        let totalDeposit = 0;
+        const userBalance = document.getElementById('userBalance');
+        const networkName = document.getElementById('networkName');
 
-        // Simulasi Konek Wallet
-        connectBtn.addEventListener('click', () => {
-            if(!isConnected) {
-                connectBtn.innerText = "0x1897...4fa9";
-                connectBtn.classList.replace('from-cyan-500', 'from-emerald-500');
-                isConnected = true;
-                alert("Wallet Connected: 0x1897...4fa9");
+        async function connectWallet() {
+            // Mengecek apakah ada aplikasi dompet crypto di browser (MetaMask, dll)
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    // Meminta izin koneksi dompet asli
+                    const provider = new ethers.providers.Web3Provider(window.ethereum);
+                    await provider.send("eth_requestAccounts", []);
+                    const signer = provider.getSigner();
+                    const address = await signer.getAddress();
+                    
+                    // Mengambil saldo asli (bisa mainnet/testnet tergantung dompetmu)
+                    const balance = await provider.getBalance(address);
+                    const formattedBalance = ethers.utils.formatEther(balance);
+                    
+                    // Mengambil nama jaringan blockchain yang aktif
+                    const network = await provider.getNetwork();
+
+                    // Mengubah tampilan teks tombol menjadi alamat wallet asli
+                    connectBtn.innerText = address.substring(0, 6) + "..." + address.substring(address.length - 4);
+                    connectBtn.classList.replace('from-cyan-500', 'from-emerald-500');
+                    
+                    // Menampilkan data wallet asli ke layar dashboard
+                    userBalance.innerText = parseFloat(formattedBalance).toFixed(4) + " ETH";
+                    networkName.innerText = network.name.toUpperCase();
+
+                    alert("Wallet Berhasil Terkoneksi Secara Real-Time!");
+                } catch (error) {
+                    console.error(error);
+                    alert("Koneksi dompet dibatalkan atau terjadi kesalahan.");
+                }
             } else {
-                alert("Wallet already connected.");
+                alert("Dompet Crypto tidak terdeteksi! Silakan buka link ini di dalam dApp Browser bawaan aplikasi dompetmu (seperti MetaMask/Bitget App).");
             }
-        });
+        }
 
-        // Simulasi Deposit
-        function depositMock(amount) {
-            if(!isConnected) {
-                alert("Please connect your wallet first!");
-                return;
-            }
-            totalDeposit += amount;
-            userDeposit.innerText = "$" + totalDeposit.toFixed(2);
-            alert(`Successfully deposited $${amount} into the vault!`);
+        connectBtn.addEventListener('click', connectWallet);
+
+        // Otomatis cek jika wallet sudah pernah terkoneksi sebelumnya
+        if (typeof window.ethereum !== 'undefined') {
+            window.ethereum.on('accountsChanged', () => { window.location.reload(); });
+            window.ethereum.on('chainChanged', () => { window.location.reload(); });
         }
     </script>
 </body>
